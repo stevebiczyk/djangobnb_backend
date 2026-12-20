@@ -1,0 +1,11 @@
+Django>=5.2.20,<5.3
+djangorestframework>=3.17.2,<4
+dj-rest-auth
+django-allauth[socialaccount]
+django-cors-headers
+djangorestframework-simplejwt
+Pillow
+channels
+daphne
+channels-redis
+psycopg[binary]>=3.2,<4
