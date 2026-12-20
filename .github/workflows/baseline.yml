@@ -35,7 +35,7 @@ jobs:
       SQL_DATABASE: bnb_baseline
       SQL_PASSWORD: disposable-only
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
