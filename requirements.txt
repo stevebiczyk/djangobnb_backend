@@ -2,8 +2,7 @@ asgiref==3.14.0
 attrs==26.1.0
 autobahn==26.11.2
 automat==25.4.16
-cbor2==5.9.0 ; platform_python_implementation == 'PyPy'
-cbor2==6.3.0 ; platform_python_implementation != 'PyPy'
+cbor2==6.3.0
 certifi==2026.11.20
 cffi==2.1.1
 channels==4.3.2
@@ -13,8 +12,8 @@ constantly==23.10.4
 cryptography==51.0.1
 daphne==4.2.3
 dj-rest-auth==7.2.0
-django==5.2.20
-django-allauth==65.23.2
+django==6.1.4
+django-allauth[socialaccount]==65.23.2
 django-cors-headers==4.9.0
 djangorestframework==3.18.3
 djangorestframework-simplejwt==5.5.1
@@ -25,20 +24,18 @@ msgpack==1.2.4
 oauthlib==4.0.1
 packaging==26.4
 pillow==13.0.0
-psycopg==3.3.10
-psycopg-binary==3.3.10 ; implementation_name != 'pypy'
-pycparser==3.12 ; implementation_name != 'PyPy'
-pyjwt==2.15.1
+psycopg[binary]==3.3.10
+psycopg-binary==3.3.10
+pycparser==3.12
+pyjwt[crypto]==2.15.1
 pyopenssl==26.5.1
 redis==8.2.1
 requests==2.34.2
 service-identity==26.1.0
 sqlparse==0.6.1
-twisted==26.10.0
+twisted[tls]==26.10.0
 txaio==26.11.1
 typing-extensions==4.16.0
-tzdata==2026.6 ; sys_platform == 'win32'
-u-msgpack-python==2.9.0 ; platform_python_implementation != 'CPython'
 ujson==6.1.0
 urllib3==2.8.1
 zope-interface==8.7
