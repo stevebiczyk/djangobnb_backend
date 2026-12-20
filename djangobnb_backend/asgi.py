@@ -1,27 +1,22 @@
-
 import os
 
-from channels.auth import AuthMiddlewareStack
-from channels.routing import ProtocolTypeRouter, URLRouter
-from channels.security.websocket import AllowedHostsOriginValidator
-
 from django.core.asgi import get_asgi_application
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "djangobnb_backend.settings")
+django_asgi_application = get_asgi_application()
+
+# Import model-dependent routing after Django has populated the app registry.
+from channels.routing import ProtocolTypeRouter, URLRouter
+from channels.security.websocket import OriginValidator
+from django.conf import settings
 
 from chat import routing
 from chat.token_auth import TokenAuthMiddleware
 
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'djangobnb_backend.settings')
-
-application = get_asgi_application()
-
 application = ProtocolTypeRouter({
-    "http": get_asgi_application(),
-    "websocket": AllowedHostsOriginValidator(
-        TokenAuthMiddleware(
-            URLRouter(
-                routing.websocket_urlpatterns
-            )
-        )
+    "http": django_asgi_application,
+    "websocket": OriginValidator(
+        TokenAuthMiddleware(URLRouter(routing.websocket_urlpatterns)),
+        settings.CORS_ALLOWED_ORIGINS,
     ),
 })

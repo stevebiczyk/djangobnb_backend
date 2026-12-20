@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = bool(os.environ.get('DEBUG', default='0'))
+DEBUG = os.getenv('DEBUG', '0').lower() in ('1', 'true', 'yes')
 
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS').split(" ")
 
@@ -34,34 +34,41 @@ AUTH_USER_MODEL = 'accounts.User'
 
 SITE_ID = 1
 
-WEBSITE_URL = 'http://localhost:8000'
+WEBSITE_URL = os.getenv('WEBSITE_URL', 'http://localhost:8000')
 
+REDIS_URL = os.getenv('REDIS_URL')
 CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {'hosts': [REDIS_URL]},
+    },
+} if REDIS_URL else {
     'default': {
         'BACKEND': 'channels.layers.InMemoryChannelLayer',
     },
 }
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=10),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
-    'ROTATE_REFRESH_TOKENS': False,
-    'BLACKLIST_AFTER_ROTATION': False,
+    'ROTATE_REFRESH_TOKENS': True,
+    'CHECK_REVOKE_TOKEN': True,
+    'BLACKLIST_AFTER_ROTATION': True,
     'UPDATE_LAST_LOGIN': True,
-    'SIGNING_KEY': "acomplexkey",
+    'SIGNING_KEY': os.getenv('JWT_SIGNING_KEY') or SECRET_KEY,
     'ALGORITHM': 'HS512',
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_USERNAME_REQUIRED = False
-ACCOUNT_AUTHENTICATION_METHOD = 'email'
-ACCOUNT_EMAIL_VERIFICATION = "none"
+ACCOUNT_LOGIN_METHODS = {'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 
 REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_RATES': {'account': '5/min', 'auth_source': '120/min'},
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'accounts.tokens.SessionJWTAuthentication',
     ),
    'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
@@ -73,10 +80,14 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:8000',
 ]
 
-CORS_ALLOW_ALL_ORIGINS = True  # For development purposes, allow all origins
+CORS_ALLOWED_ORIGINS += ['http://127.0.0.1:3000']
+CORS_ALLOWED_ORIGINS += os.getenv('EXTRA_WEB_ORIGINS', '').split()
 
 REST_AUTH = {
     'USE_JWT': True,
+    'SESSION_LOGIN': False,
+    'JWT_TOKEN_CLAIMS_SERIALIZER': 'accounts.tokens.SessionClaims',
+    'OLD_PASSWORD_FIELD_ENABLED': True,
     'JWT_AUTH_HTTPONLY': False,
 }
 
@@ -84,7 +95,9 @@ REST_AUTH = {
 # Application definition
 
 INSTALLED_APPS = [
+    'channels',
     'daphne',
+    'django.contrib.postgres',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -95,9 +108,11 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
     
     'allauth',
     'allauth.account',
+    'allauth.socialaccount',
     
     'dj_rest_auth',
     'dj_rest_auth.registration',
@@ -116,6 +131,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -192,10 +208,55 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 MEDIA_URL = 'media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path(os.getenv("BNB_MEDIA_ROOT", BASE_DIR / "media"))
+STATIC_ROOT = Path(os.getenv("BNB_STATIC_ROOT", BASE_DIR / "staticfiles"))
 
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Only local development should explicitly opt into plain HTTP.
+PRODUCTION = os.getenv("DJANGO_ENV") == "production"
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
+if PRODUCTION:
+    from django.core.exceptions import ImproperlyConfigured
+    if DEBUG or not all(url.startswith("https://") for url in [FRONTEND_URL, WEBSITE_URL]):
+        raise ImproperlyConfigured("Production requires HTTPS URLs and DEBUG disabled")
+    if not REDIS_URL or not os.getenv("JWT_SIGNING_KEY") or not SECRET_KEY or SECRET_KEY == os.getenv("JWT_SIGNING_KEY"):
+        raise ImproperlyConfigured("Provide Redis and distinct private signing keys")
+    if "*" in ALLOWED_HOSTS or not all(ALLOWED_HOSTS):
+        raise ImproperlyConfigured("Set explicit production hosts")
+    CORS_ALLOWED_ORIGINS = [FRONTEND_URL]
+else:
+    CORS_ALLOWED_ORIGINS = list(dict.fromkeys([*CORS_ALLOWED_ORIGINS, FRONTEND_URL]))
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+SECURE_SSL_REDIRECT = PRODUCTION
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = PRODUCTION
+SESSION_COOKIE_HTTPONLY = CSRF_COOKIE_HTTPONLY = True
+SECURE_HSTS_SECONDS = 31536000 if PRODUCTION else 0
+# Both choices depend on the deployment domain. Do not opt in by default.
+SECURE_HSTS_INCLUDE_SUBDOMAINS = PRODUCTION and os.getenv("BNB_HSTS_SUBDOMAINS") == "1"
+SECURE_HSTS_PRELOAD = SECURE_HSTS_INCLUDE_SUBDOMAINS and os.getenv("BNB_HSTS_PRELOAD") == "1"
+if PRODUCTION and os.getenv("TRUST_HTTPS_PROXY") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+PASSWORD_RESET_TIMEOUT = 3600
+ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Django BnB <noreply@example.test>")
+EMAIL_FILE_PATH = os.getenv("EMAIL_FILE_PATH", str(BASE_DIR / ".mail"))
+EMAIL_BACKEND = ("django.core.mail.backends.smtp.EmailBackend" if PRODUCTION
+                 else "django.core.mail.backends.filebased.EmailBackend")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+
+if REDIS_URL:
+    CACHES = {"default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "bnb-account",
+    }}
