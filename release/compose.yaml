@@ -1,0 +1,28 @@
+name: bnb-release9
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: bnb_stage
+      POSTGRES_USER: stage
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:?set SQL_PASSWORD}
+    ports: ["127.0.0.1:5529:5432"]
+    volumes: ["postgres:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stage -d bnb_stage"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:8-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    ports: ["127.0.0.1:6389:6379"]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  postgres:
