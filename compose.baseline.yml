@@ -1,0 +1,50 @@
+name: bnb-phase2
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: bnb_baseline
+      POSTGRES_USER: baseline
+      POSTGRES_PASSWORD: disposable-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U baseline -d bnb_baseline"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.baseline
+    image: ${BNB_IMAGE:-bnb-phase2-api}
+    entrypoint: ["python", "manage.py"]
+    command: ["runserver", "0.0.0.0:8000", "--noreload"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DEBUG: "1"
+      FRONTEND_URL: http://127.0.0.1:3000
+      WEBSITE_URL: http://127.0.0.1:8000
+      SECRET_KEY: synthetic-baseline-only-do-not-use-for-real-data-123456789
+      DJANGO_ALLOWED_HOSTS: localhost 127.0.0.1 testserver
+      SQL_ENGINE: django.db.backends.postgresql
+      SQL_HOST: db
+      SQL_PORT: "5432"
+      SQL_USER: baseline
+      SQL_DATABASE: bnb_baseline
+      SQL_PASSWORD: disposable-only
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app:ro
+      - ./.mail:/app/.mail
+      - type: volume
+        source: media
+        target: /app/media
+        volume:
+          nocopy: true
+volumes:
+  media:
+
