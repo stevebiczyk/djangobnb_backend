@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "key": "01",
+      "home": "01",
+      "offset": -19,
+      "guest": 1
+    },
+    {
+      "key": "02",
+      "home": "12",
+      "offset": -8,
+      "guest": 2
+    }
+  ]
+}

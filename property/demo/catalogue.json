@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "hosts": [
+    "Mira Bell",
+    "Rui Costa",
+    "Eleni Moss",
+    "Luca Ferri",
+    "Nina Reed"
+  ],
+  "guests": [
+    "Tess Vale",
+    "Leo Hart"
+  ],
+  "homes": [
+    {
+      "key": "01",
+      "title": "Driftwood Deck",
+      "city": "Newquay",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "beach",
+      "price": 120,
+      "currency": "USD",
+      "guests": 4,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "host": 1,
+      "description": "A wide timber deck catches the afternoon sun. Rinse your boards at the outdoor shower and gather round the kitchen table after a day on the sand.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Deck",
+        "Outdoor shower"
+      ],
+      "photos": [
+        {
+          "id": "1570129477492-45c003edd2be",
+          "alt": "White gabled home with a wide front lawn",
+          "sha256": "ddc9e4d1e83f8a9168cd11490a81a3da20e8226a5af3f293111b71ea62ad9100"
+        },
+        {
+          "id": "1560448204-e02f11c3d0e2",
+          "alt": "Sunny open lounge with a pale sofa and armchairs",
+          "sha256": "b7d954750a0b31e17da5e89672c293b84dfd562552300299dda78126ef4001f6"
+        },
+        {
+          "id": "1507525428034-b723cf961d3e",
+          "alt": "Waves breaking on a sandy beach at sunset",
+          "sha256": "25a9bb4c2bea034274b03a1cdbc60510a093ea71d83936eb5f9253d8c3850e93"
+        }
+      ]
+    },
+    {
+      "key": "02",
+      "title": "Porth Bay Studio",
+      "city": "Newquay",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "beach",
+      "price": 90,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 2,
+      "description": "Pull back the curtains to watch the tide with breakfast. A compact kitchenette and space for two boards make this an easy base for a surf weekend.",
+      "amenities": [
+        "Wi-Fi",
+        "Heating",
+        "Kitchenette",
+        "Board storage"
+      ],
+      "photos": [
+        {
+          "id": "1473116763249-2faaef81ccda",
+          "alt": "Shallow waves in soft evening light",
+          "sha256": "c9b692c99917ef4d8e6047e64a3161d789799ddc989f9019714edf1aeeb8bc4b"
+        },
+        {
+          "id": "1560448204-603b3fc33ddc",
+          "alt": "Blue armchair and a low table in a bright studio",
+          "sha256": "6fc0f38c0da2bd4895a64314a7812ad12fcc277ed97d5a9df534846f16cc28fb"
+        },
+        {
+          "id": "1556912172-45b7abe8b7e1",
+          "alt": "White kitchen with timber stools at the counter",
+          "sha256": "8dd343de4110b2897cfd2d255f52e9196c368dfd3aae004f658c8a37b942a8d2"
+        }
+      ]
+    },
+    {
+      "key": "03",
+      "title": "Atlantic Steps",
+      "city": "Lagos",
+      "country": "Portugal",
+      "country_code": "PT",
+      "timezone": "Europe/Lisbon",
+      "category": "beach",
+      "price": 195,
+      "currency": "USD",
+      "guests": 6,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "host": 3,
+      "description": "Follow the tiled steps up to a shady dining terrace. Three bedrooms and a long table give friends room to spread out after exploring the coves.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Terrace",
+        "Dishwasher"
+      ],
+      "photos": [
+        {
+          "id": "1512917774080-9991f1c4c750",
+          "alt": "White house with floor-to-ceiling windows and a paved terrace",
+          "sha256": "a4558555ef5ae6133c3d87c46ba2ca824748e057bb45cbb3b3165c50412557ef"
+        },
+        {
+          "id": "1554995207-c18c203602cb",
+          "alt": "Light living room with a tan sofa and houseplants",
+          "sha256": "08d81f146f7674bee0c929e013724a01c6adb7b40eeb2fdd7385a5da931d5c55"
+        },
+        {
+          "id": "1575517111478-7f6afd0973db",
+          "alt": "Covered outdoor dining terrace lit at dusk",
+          "sha256": "5e2f4befb8583d56e5b20b4f5305e38c24ac702e6e51b67966c84f6ed7e042a9"
+        }
+      ]
+    },
+    {
+      "key": "04",
+      "title": "Dune House",
+      "city": "Zandvoort",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "timezone": "Europe/Amsterdam",
+      "category": "beach",
+      "price": 165,
+      "currency": "USD",
+      "guests": 5,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "host": 4,
+      "description": "Leave sandy shoes in the boot room and take the boardwalk to the dunes. The children's room has a bunk and a single bed.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Board games",
+        "Bike storage"
+      ],
+      "photos": [
+        {
+          "id": "1600566753190-17f0baa2a6c3",
+          "alt": "Timber-clad house behind a slatted fence",
+          "sha256": "4736f3b2d91b89ffcbdcd01bddfe2e75bccffde8d1c79155e9766106e5263030"
+        },
+        {
+          "id": "1616486338812-3dadae4b4ace",
+          "alt": "Pale seating and round coffee table beneath a wall clock",
+          "sha256": "5a4b9a57e5608b1e5f447332d707911d302d31104110c57991f2d1ec39f2cf6a"
+        },
+        {
+          "id": "1493809842364-78817add7ffb",
+          "alt": "Blue sofa next to a sunny work area",
+          "sha256": "ce0be3399d1671956b5ac503c20baa9ef439c35d53b92b80886a715f8d73a4c8"
+        }
+      ]
+    },
+    {
+      "key": "05",
+      "title": "Blue Shutters",
+      "city": "Chania",
+      "country": "Greece",
+      "country_code": "GR",
+      "timezone": "Europe/Athens",
+      "category": "beach",
+      "price": 110,
+      "currency": "USD",
+      "guests": 3,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 5,
+      "description": "Start the morning with coffee by the blue shutters. A daybed in the sitting room sleeps a third guest, and the harbour is a short walk away.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Air conditioning",
+        "Balcony"
+      ],
+      "photos": [
+        {
+          "id": "1533105079780-92b9be482077",
+          "alt": "Blue water seen between whitewashed buildings",
+          "sha256": "140758509b7629b9b7f280ec86c953b09614663f4357514882ef7fda7306ac9a"
+        },
+        {
+          "id": "1616486029423-aaa4789e8c9a",
+          "alt": "Bedroom with a wood bench and framed prints",
+          "sha256": "bf3feb556e86e9c42f6f3c90b640a40e0286a5c5b334fcc35df0eaafcac8a6c4"
+        },
+        {
+          "id": "1556911220-bff31c812dba",
+          "alt": "White kitchen cabinets with fresh fruit on the counter",
+          "sha256": "8787e48d78efa9a34b46d13422535ca91b1c41962182a83468935a52000292b0"
+        }
+      ]
+    },
+    {
+      "key": "06",
+      "title": "Olive Courtyard",
+      "city": "Chania",
+      "country": "Greece",
+      "country_code": "GR",
+      "timezone": "Europe/Athens",
+      "category": "villas",
+      "price": 310,
+      "currency": "USD",
+      "guests": 8,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "host": 1,
+      "description": "A stone courtyard wraps around the pool. Cook dinner on the grill while the last light falls across the olive trees.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Pool",
+        "Barbecue"
+      ],
+      "photos": [
+        {
+          "id": "1600596542815-ffad4c1539a9",
+          "alt": "White villa around a turquoise courtyard pool",
+          "sha256": "751997c48211290da5d5cbcd2b790b3b57a5c870bd13c35e7ba2ef6c0a9b105f"
+        },
+        {
+          "id": "1600210492493-0946911123ea",
+          "alt": "Corner sofa beside full-height garden windows",
+          "sha256": "7512bef86fdfdef8e2b5037a0a82e6204727cd15cd5d9cca8eaf0a2eee34f7df"
+        },
+        {
+          "id": "1505693314120-0d443867891c",
+          "alt": "Light bedroom with mirrored bedside cabinets",
+          "sha256": "b74420b915c5caf0ddece474ba6cad5a11155ce1c17eaf75816f6d42c718e9ce"
+        }
+      ]
+    },
+    {
+      "key": "07",
+      "title": "Lemon Grove Villa",
+      "city": "Lagos",
+      "country": "Portugal",
+      "country_code": "PT",
+      "timezone": "Europe/Lisbon",
+      "category": "villas",
+      "price": 245,
+      "currency": "USD",
+      "guests": 6,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "host": 2,
+      "description": "Pick a lemon for breakfast under the pergola. Two bedrooms open onto the pool terrace, with a quieter twin room at the back.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Pool",
+        "Garden"
+      ],
+      "photos": [
+        {
+          "id": "1564013799919-ab600027ffc6",
+          "alt": "Sunny villa with palms beside its pool",
+          "sha256": "f4406f3ab17fd123178839c4f2e8e42927ba5c0601af759b51c6d043114f3ae8"
+        },
+        {
+          "id": "1556912167-f556f1f39fdf",
+          "alt": "Pendant lights above a wooden kitchen island",
+          "sha256": "d5e5568ceeec806fca9be25b6438203a8b7428eac128c7223c9f47733aea8982"
+        },
+        {
+          "id": "1505693416388-ac5ce068fe85",
+          "alt": "Patterned bedding and an upholstered headboard",
+          "sha256": "f03e387785de2826d77612bd79c114a31fa1c3591cb3c3d5871e5bc3640dcf23"
+        }
+      ]
+    },
+    {
+      "key": "08",
+      "title": "Cypress Hill",
+      "city": "Lucca",
+      "country": "Italy",
+      "country_code": "IT",
+      "timezone": "Europe/Rome",
+      "category": "villas",
+      "price": 420,
+      "currency": "USD",
+      "guests": 10,
+      "bedrooms": 5,
+      "bathrooms": 3,
+      "host": 3,
+      "description": "Five bedrooms share a hillside view across the valley. Spend long afternoons by the pool and eat together under the loggia.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Pool",
+        "Outdoor dining"
+      ],
+      "photos": [
+        {
+          "id": "1613490493576-7fde63acd811",
+          "alt": "Multi-storey villa with shaded terraces and pool",
+          "sha256": "cc79f095491c4423266df532544e3c9417dae72b094f7507b21a371de723720e"
+        },
+        {
+          "id": "1600607687920-4e2a09cf159d",
+          "alt": "Open dining area beside a floating staircase",
+          "sha256": "60744e8fb61b9b908663cd3ae36309199f363e49e17107b3618fd18ac5b2afd6"
+        },
+        {
+          "id": "1616594039964-ae9021a400a0",
+          "alt": "Grey double bed and a balcony door",
+          "sha256": "04d4457cea25b362350fc62ae5048a5e505f3e65654d69975da276808ee04a21"
+        }
+      ]
+    },
+    {
+      "key": "09",
+      "title": "The Old Press",
+      "city": "Lucca",
+      "country": "Italy",
+      "country_code": "IT",
+      "timezone": "Europe/Rome",
+      "category": "villas",
+      "price": 180,
+      "currency": "USD",
+      "guests": 4,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "host": 4,
+      "description": "The old olive press now houses a country kitchen with a farmhouse table. A gravel path winds through the grove to a sheltered reading bench.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Garden",
+        "Parking"
+      ],
+      "photos": [
+        {
+          "id": "1600585154340-be6161a56a0c",
+          "alt": "Warm light spilling from a home under tall trees",
+          "sha256": "170f0cc5ee21d654f0e2576534542db321c328b0219f39ae665e2081c5adbf78"
+        },
+        {
+          "id": "1600210491892-03d54c0aaf87",
+          "alt": "Stone fireplace beneath exposed ceiling beams",
+          "sha256": "affe2604eb44c5cefff2fd986ee85d42df7cf1ce7a7a5107a628f50fbbc0ebee"
+        },
+        {
+          "id": "1618221195710-dd6b41faaea6",
+          "alt": "Low sofa and wooden coffee table facing the garden",
+          "sha256": "d5bc204f0f789cd01bbb649dec8a21dc29cdbd191011396a3cea421a1b62f68d"
+        }
+      ]
+    },
+    {
+      "key": "10",
+      "title": "Fig Tree Terrace",
+      "city": "Pollença",
+      "country": "Spain",
+      "country_code": "ES",
+      "timezone": "Europe/Madrid",
+      "category": "villas",
+      "price": 335,
+      "currency": "USD",
+      "guests": 8,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "host": 5,
+      "description": "Slide open the doors for breakfast on the terrace. A fig tree shades the outdoor table beside a small pool overlooking the hills.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Pool",
+        "Air conditioning"
+      ],
+      "photos": [
+        {
+          "id": "1580587771525-78b9dba3b914",
+          "alt": "Peach villa with a pool and broad balcony",
+          "sha256": "55a1af7ca29b87188c708feddc7cf9cfadf78a2fba1190e9c90bb5880446e465"
+        },
+        {
+          "id": "1600607687939-ce8a6c25118c",
+          "alt": "Open-plan lounge and kitchen with wood accents",
+          "sha256": "1b0f0b71aa1d3ad8d3dd332e480a19c7af4e9c7d7f0e72e7b900c89a5ea825d9"
+        },
+        {
+          "id": "1618773928121-c32242e63f39",
+          "alt": "Double room with warm bedside lights",
+          "sha256": "a70e32713e9eb1f8d876b4b7b8d10b6adf6a3582a5ddff775c9ed5f392905574"
+        }
+      ]
+    },
+    {
+      "key": "11",
+      "title": "Rowan Lodge",
+      "city": "Aviemore",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "cabins",
+      "price": 145,
+      "currency": "USD",
+      "guests": 4,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "host": 1,
+      "description": "Hang wet coats in the drying room and settle in by the stove. The twin room looks out over a stand of rowan trees.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Wood stove",
+        "Drying room"
+      ],
+      "photos": [
+        {
+          "id": "1449844908441-8829872d2607",
+          "alt": "Steep-roofed lodge beside a tree-lined lane",
+          "sha256": "c5180dd46332a6ccc2f8e435ab3f2b8318c1d05e54c38f5e34b2f880a8d1a898"
+        },
+        {
+          "id": "1502672260266-1c1ef2d93688",
+          "alt": "Armchair between potted plants in sunlight",
+          "sha256": "700b039040725d83c70003465bf0a8b13e20df901e397fcdfc92cc46f8404d2f"
+        },
+        {
+          "id": "1441974231531-c6227db76b6e",
+          "alt": "Woodland footpath in late afternoon light",
+          "sha256": "69f0cdfd0b5912c3761d7f90ca526f9b0f0c1b9d061dfaf4ef0553a505ddecdd"
+        }
+      ]
+    },
+    {
+      "key": "12",
+      "title": "Pine Hollow",
+      "city": "Aviemore",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "cabins",
+      "price": 95,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 2,
+      "description": "A one-room pine retreat with a window seat and a small kitchen. Watch for red squirrels from the porch before heading onto the forest trails.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Porch",
+        "Bike storage"
+      ],
+      "photos": [
+        {
+          "id": "1449158743715-0a90ebb6d2d8",
+          "alt": "Small timber cabin in a clearing among pines",
+          "sha256": "1622d217535eb14c1309418415878f84abfda3dc6bce66c63e9eac002bfd214b"
+        },
+        {
+          "id": "1566665797739-1674de7a421a",
+          "alt": "Double bed against dark timber walls",
+          "sha256": "88efb2cd40d2e388d9a5c1eb88167cfb6e652fd68d0c83179a34ed27e5fc788a"
+        },
+        {
+          "id": "1473448912268-2022ce9509d8",
+          "alt": "Still water reflecting a dense pine forest",
+          "sha256": "54cb4cef69a518eb2b76efca0b65a892ee6e281d02a13eaf01d88177d11214b9"
+        }
+      ]
+    },
+    {
+      "key": "13",
+      "title": "Birch Landing",
+      "city": "Keswick",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "cabins",
+      "price": 205,
+      "currency": "USD",
+      "guests": 6,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "host": 3,
+      "description": "Bring muddy boots back from the fells to a covered entrance. Three bedrooms and a fireside lounge suit families walking together.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Fireplace",
+        "Boot room"
+      ],
+      "photos": [
+        {
+          "id": "1510798831971-661eb04b3739",
+          "alt": "A lit cabin reflected in a snowy pond",
+          "sha256": "48e24d52840dc5fb3aa6014f148aaf301bb46634a5341627b4f2846f8b4bd40a"
+        },
+        {
+          "id": "1560185007-c5ca9d2c014d",
+          "alt": "Leather sofas and a dining table by large windows",
+          "sha256": "9ad13bd0d3a6029b0aeaae633b1176e38e76cb37125c4b0f15f883db00dbbb51"
+        },
+        {
+          "id": "1464822759023-fed622ff2c3b",
+          "alt": "Wooded foothills below snow-capped mountains",
+          "sha256": "b7078868ee0749d2568a37f4879bba9e868463be2111093f0a8b166aa9c4df0b"
+        }
+      ]
+    },
+    {
+      "key": "14",
+      "title": "Spruce Ridge",
+      "city": "Bled",
+      "country": "Slovenia",
+      "country_code": "SI",
+      "timezone": "Europe/Ljubljana",
+      "category": "cabins",
+      "price": 160,
+      "currency": "USD",
+      "guests": 5,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "host": 4,
+      "description": "The loft looks into the treetops above a double room and a twin. Leave bikes under cover and take the path towards the lake.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Bike storage",
+        "Balcony"
+      ],
+      "photos": [
+        {
+          "id": "1499696010180-025ef6e1a8f9",
+          "alt": "Tall triangular cabin in the trees",
+          "sha256": "7f70986fcc397a3d8fff962438795aa8f8419934dbcae819d74ceed254412c8d"
+        },
+        {
+          "id": "1600566753086-00f18fb6b3ea",
+          "alt": "Living room with an open wooden staircase",
+          "sha256": "42987424650e3a5f770d432a364b9b282ce3cc0dd2a9292a96dc7216a6a0b7eb"
+        },
+        {
+          "id": "1470770841072-f978cf4d019e",
+          "alt": "A mountain lake framed by trees",
+          "sha256": "e4000019ef40bdea2d38da30fdf39ea62cb1aaebd99654ea86c1f1bece3a735d"
+        }
+      ]
+    },
+    {
+      "key": "15",
+      "title": "Lake Lantern",
+      "city": "Bled",
+      "country": "Slovenia",
+      "country_code": "SI",
+      "timezone": "Europe/Ljubljana",
+      "category": "cabins",
+      "price": 115,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 5,
+      "description": "An intimate lakeside cabin with a lantern-lit porch. Pack a picnic for a walk along the shore or read in the double window seat.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Porch",
+        "Picnic basket"
+      ],
+      "photos": [
+        {
+          "id": "1470770903676-69b98201ea1c",
+          "alt": "Lakeside boathouse against mountain peaks",
+          "sha256": "5cc4a043b56e63bd471044ae137481fee60ed0f3b427d124f50425c443442c02"
+        },
+        {
+          "id": "1582719478250-c89cae4dc85b",
+          "alt": "Low bed beside sunlit windows and timber floors",
+          "sha256": "a363371233cf40be2a401d7c4ff399ece6b596772eab9c5d80322ab31f40ff42"
+        },
+        {
+          "id": "1476514525535-07fb3b4ae5f1",
+          "alt": "View from the bow of a boat on still water",
+          "sha256": "fc0ca174b03b6e35f0a50e7c07e0d84fda20b6315b87c384f4b7a8e7303d421b"
+        }
+      ]
+    },
+    {
+      "key": "16",
+      "title": "The Potter's Hut",
+      "city": "Keswick",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "tiny_homes",
+      "price": 75,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 1,
+      "description": "A former pottery shed with handmade mugs, a compact kitchen and a bench facing the fells. The double bed sits beneath a sloped timber ceiling.",
+      "amenities": [
+        "Wi-Fi",
+        "Heating",
+        "Kitchenette",
+        "Garden"
+      ],
+      "photos": [
+        {
+          "id": "1518780664697-55e3ad937233",
+          "alt": "Small red hut on a grassy slope",
+          "sha256": "3a77d2cd573430fb95c63aed6bcbbb42ae7eae684dc52228d50344d84b631b1f"
+        },
+        {
+          "id": "1615874959474-d609969a20ed",
+          "alt": "Bed beneath hanging plants and framed prints",
+          "sha256": "cd5932e299f6df819c16310a2b8d66d738044651731c2c402c061be0df2dfeac"
+        },
+        {
+          "id": "1510312305653-8ed496efae75",
+          "alt": "Sun setting behind a pitched roof on a hillside",
+          "sha256": "f0e3d591f88f6a8df7f2c44237bdc639e959759be2474f5621fe277a12c659e9"
+        }
+      ]
+    },
+    {
+      "key": "17",
+      "title": "Meadow Box",
+      "city": "Totnes",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "tiny_homes",
+      "price": 80,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 2,
+      "description": "Wide windows face the meadow in this timber hideaway. Climb the ladder to the sleeping platform and wake to birdsong.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Sleeping loft",
+        "Patio"
+      ],
+      "photos": [
+        {
+          "id": "1521401830884-6c03c1c87ebb",
+          "alt": "Raised geometric hideaway between the trees",
+          "sha256": "02153d383540540f43d0dd30ebc9b37ec7e7786af2d585043d9c8a81f2e1ddd5"
+        },
+        {
+          "id": "1513694203232-719a280e022f",
+          "alt": "Dark chair and white chest beside a potted plant",
+          "sha256": "7fa574e175f43488888933831e59e4606da604bb0d52ac6a2e82ed71df9a886c"
+        },
+        {
+          "id": "1469474968028-56623f02e42e",
+          "alt": "Sunlit green hills stretching into the distance",
+          "sha256": "b540df7b64b06b55d63730c94a5a0024b880c6911c0dd58d2a11276ee7c0c49f"
+        }
+      ]
+    },
+    {
+      "key": "18",
+      "title": "Orchard Loft",
+      "city": "Totnes",
+      "country": "UK",
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "category": "tiny_homes",
+      "price": 105,
+      "currency": "USD",
+      "guests": 3,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 3,
+      "description": "A ladder leads to a double loft above a single daybed. Take your tea outside to the old apple trees and watch the orchard come to life.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Sleeping loft",
+        "Garden"
+      ],
+      "photos": [
+        {
+          "id": "1600607688969-a5bfcd646154",
+          "alt": "Dark timber siding and broad windows beside a mature tree",
+          "sha256": "c3c5628db411b89e50b89e58f8202911305b45e1343c336518838bf0f73aa8a6"
+        },
+        {
+          "id": "1484154218962-a197022b5858",
+          "alt": "Compact white kitchen with black pendant lamps",
+          "sha256": "a62c29be3cff7a5807ea85023328c63c27e9748958b3cee17c29c8623582a779"
+        },
+        {
+          "id": "1600566753051-f0b89df2dd90",
+          "alt": "Bed beside a narrow desk and tall windows",
+          "sha256": "52927281f828acdd35dd1ac40a052862e0e0a2f6a7e9319984eb5121a228028a"
+        }
+      ]
+    },
+    {
+      "key": "19",
+      "title": "Sandpiper Pod",
+      "city": "Zandvoort",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "timezone": "Europe/Amsterdam",
+      "category": "tiny_homes",
+      "price": 85,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 4,
+      "description": "A snug pod tucked behind the dunes. Store bikes beside the entrance and enjoy an evening drink on the sheltered steps.",
+      "amenities": [
+        "Wi-Fi",
+        "Heating",
+        "Bike storage",
+        "Kitchenette"
+      ],
+      "photos": [
+        {
+          "id": "1542718610-a1d656d1884c",
+          "alt": "Small pitched-roof hideaway against the evening sky",
+          "sha256": "fe85d7d1af852ef5ca6ef5f5a6fc5f1500f94266945d9a80ce2c868fa3d3340c"
+        },
+        {
+          "id": "1600607687644-c7171b42498f",
+          "alt": "Grey bed facing glazed double doors",
+          "sha256": "090bf6138c67a60aa1a43e709741fa08a9a22a08d01c1bb1b605969648797ddd"
+        },
+        {
+          "id": "1600566752355-35792bedcfea",
+          "alt": "Freestanding bath below a high window",
+          "sha256": "2b2b2939a5917fe3919d337d70625c3df30042b8584aa470e0d99597a3e28d64"
+        }
+      ]
+    },
+    {
+      "key": "20",
+      "title": "Tramway Hideaway",
+      "city": "Porto",
+      "country": "Portugal",
+      "country_code": "PT",
+      "timezone": "Europe/Lisbon",
+      "category": "tiny_homes",
+      "price": 70,
+      "currency": "USD",
+      "guests": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "host": 5,
+      "description": "Look out for the yellow tram from this compact city retreat. A sleeping loft frees up space for a breakfast table and a reading chair.",
+      "amenities": [
+        "Wi-Fi",
+        "Kitchen",
+        "Sleeping loft",
+        "Air conditioning"
+      ],
+      "photos": [
+        {
+          "id": "1600210492486-724fe5c67fb0",
+          "alt": "Sunlit sitting room with a gallery wall",
+          "sha256": "6c01d64c7d671a926f1bcbe96a4b877f98be309dca86575a017a5f8418362a38"
+        },
+        {
+          "id": "1600607688960-e095ff83135c",
+          "alt": "Timber courtyard with a mature tree",
+          "sha256": "cbf49bd61048ad524d18a212760b59e892dc4755ac3c5e02a607a984f3944e37"
+        },
+        {
+          "id": "1600047509782-20d39509f26d",
+          "alt": "Glass doors opening onto a small lawn",
+          "sha256": "f45ea3fb04385a53994260cd5d08cdb86fda48e7e6a26cfd62cfee3240e7ca38"
+        }
+      ]
+    }
+  ]
+}
