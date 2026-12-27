@@ -8,4 +8,4 @@ Pillow
 channels
 daphne
 channels-redis
-psycopg[binary]>=3.2,<4
+psycopg[binary]>=3.3.11,<4
